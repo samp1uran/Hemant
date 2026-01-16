@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Front Row Web Solution | Restaurant Growth</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --accent: #e67e22;
+            --light: #f4f6f7;
+            --dark: #1a1a1a;
+            --green: #27ae60;
+            --red: #c0392b;
+        }
+        body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #333; line-height: 1.6; }
+        
+        /* --- PUBLIC WEBSITE STYLES --- */
+        .site-container { display: block; } /* Visible by default */
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+        header { background: #fff; padding: 20px 0; border-bottom: 1px solid #eee; }
+        .logo { font-weight: 800; font-size: 1.5rem; color: var(--dark); text-decoration: none; }
+        .logo span { color: var(--accent); }
+        
+        .hero { background: var(--light); text-align: center; padding: 100px 20px; }
+        .hero h1 { font-size: 2.5rem; color: var(--primary); margin-bottom: 20px; }
+        .btn { background: var(--accent); color: #fff; padding: 15px 35px; text-decoration: none; border-radius: 5px; font-weight: bold; display: inline-block; }
+        
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin: 60px 0; }
+        .card { padding: 30px; background: #fff; border: 1px solid #eee; border-radius: 8px; }
+        
+        footer { background: var(--dark); color: #777; text-align: center; padding: 40px 0; font-size: 0.9rem; }
+        .staff-link { color: #333; text-decoration: none; font-size: 0.8rem; cursor: pointer; }
+
+        /* --- DIALER DASHBOARD STYLES (Hidden by default) --- */
+        #dialer-interface { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #ecf0f1; z-index: 9999; overflow: auto; }
+        .dialer-layout { display: flex; gap: 20px; padding: 20px; height: 90vh; }
+        .d-panel { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        .left { width: 30%; display: flex; flex-direction: column; gap: 15px; }
+        .right { width: 70%; display: flex; flex-direction: column; gap: 15px; }
+        
+        /* Dialer Components */
+        .d-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        textarea.lead-input { width: 100%; height: 100px; padding: 10px; border: 1px solid #ddd; border-radius: 4px; font-family: monospace; }
+        
+        .call-box { text-align: center; padding: 40px; border: 2px solid var(--primary); background: #fdfdfd; }
+        .big-number { font-size: 3rem; font-weight: 800; color: var(--primary); margin: 10px 0; }
+        .call-btn { background: var(--green); color: white; font-size: 1.5rem; padding: 15px 50px; border-radius: 50px; text-decoration: none; display: inline-block; margin-bottom: 20px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+        .call-btn:hover { background: #219150; transform: translateY(-2px); }
+        
+        .controls { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; opacity: 0.5; pointer-events: none; }
+        .controls.active { opacity: 1; pointer-events: auto; }
+        .ctrl-btn { border: none; padding: 15px; color: white; font-weight: bold; cursor: pointer; border-radius: 4px; }
+        
+        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        th, td { text-align: left; padding: 12px; border-bottom: 1px solid #eee; }
+        
+        .exit-btn { background: var(--red); color: white; padding: 5px 15px; text-decoration: none; border-radius: 4px; font-size: 0.8rem; }
+
+        @media (max-width: 768px) {
+            .grid { grid-template-columns: 1fr; }
+            .dialer-layout { flex-direction: column; height: auto; }
+            .left, .right { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="website-view" class="site-container">
+        <header>
+            <div class="container">
+                <a href="#" class="logo">Front Row <span>Web Solution</span></a>
+            </div>
+        </header>
+
+        <section class="hero">
+            <div class="container">
+                <h1>Turn Website Visitors Into<br>Hungry Customers.</h1>
+                <p>We build mobile-first menus and websites for restaurants in the US & Canada.</p>
+                <br>
+                <a href="#contact" class="btn">Get Free Audit</a>
+            </div>
+        </section>
+
+        <section class="container">
+            <div class="grid">
+                <div class="card">
+                    <h3 style="color:var(--accent)">The Problem</h3>
+                    <p>70% of diners check your menu on mobile. If they see a blurry PDF or a slow site, they go to your competitor.</p>
+                </div>
+                <div class="card">
+                    <h3 style="color:var(--accent)">Our Solution</h3>
+                    <p>High-speed, digital menus that load instantly. Direct "Call Now" buttons. No commissions. You own everything.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" style="background: var(--light); padding: 60px 0;">
+            <div class="container" style="text-align: center; max-width: 600px;">
+                <h2>Request a Demo</h2>
+                <p>Enter your details below. We'll show you how much revenue you're missing.</p>
+                <form action="https://formsubmit.co/YOUR_EMAIL_HERE" method="POST" style="display:flex; flex-direction:column; gap:10px;">
+                    <input type="text" name="name" placeholder="Your Name" style="padding:15px; border:1px solid #ccc;" required>
+                    <input type="text" name="phone" placeholder="Phone Number" style="padding:15px; border:1px solid #ccc;" required>
+                    <button type="submit" class="btn" style="border:none; cursor:pointer;">Send Request</button>
+                </form>
+            </div>
+        </section>
+
+        <footer>
+            <div class="container">
+                <p>&copy; 2025 Front Row Web Solution.</p>
+                <span onclick="toggleDialer()" class="staff-link">Staff Login</span>
+            </div>
+        </footer>
+    </div>
+
+    <div id="dialer-interface">
+        <div style="padding: 10px 20px; background: #fff; border-bottom: 1px solid #ddd; display:flex; justify-content:space-between; align-items:center;">
+            <span class="logo" style="font-size:1.2rem;">Front Row <span style="color:var(--accent)">Power Dialer</span></span>
+            <a href="#" onclick="exitDialer()" class="exit-btn">Exit to Website</a>
+        </div>
+
+        <div class="dialer-layout">
+            <div class="d-panel left">
+                <h3>1. Load Leads (CSV)</h3>
+                <textarea id="inputData" class="lead-input" placeholder="Restaurant Name, 555-123-4567"></textarea>
+                <button onclick="loadLeads()" style="background:var(--primary); color:white; border:none; padding:10px; cursor:pointer; border-radius:4px;">Load Queue</button>
+                
+                <div style="flex-grow:1; overflow-y:auto; border-top:1px solid #eee; padding-top:10px;">
+                    <strong>Queue (<span id="queueCount">0</span>)</strong>
+                    <ul id="queueList" style="padding-left:20px; font-size:0.9rem; color:#666;"></ul>
+                </div>
+            </div>
+
+            <div class="d-panel right">
+                <div class="call-box">
+                    <h2 id="currentName" style="color:#555;">No Lead Loaded</h2>
+                    <div id="currentNumber" class="big-number">---</div>
+                    
+                    <a href="#" id="dialBtn" class="call-btn" onclick="startCall()">✆ DIAL NOW</a>
+                    
+                    <div id="controlPanel" class="controls">
+                        <button class="ctrl-btn" style="background:#f39c12;" onclick="logCall('No Answer/VM')">Voicemail</button>
+                        <button class="ctrl-btn" style="background:#c0392b;" onclick="logCall('Not Interested')">Reject</button>
+                        <button class="ctrl-btn" style="background:#27ae60;" onclick="logCall('Meeting Booked')">Meeting</button>
+                    </div>
+                </div>
+
+                <div style="flex-grow:1; overflow:hidden;">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:10px;">
+                        <h3>Call Logs</h3>
+                        <button onclick="exportCSV()" style="font-size:0.8rem;">Download CSV</button>
+                    </div>
+                    <div style="overflow-y:auto; height:200px; border:1px solid #eee;">
+                        <table id="logTable">
+                            <thead style="background:#f9f9f9;"><tr><th>Name</th><th>Result</th><th>Time</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- SECURITY TOGGLE ---
+        function toggleDialer() {
+            let pass = prompt("Enter Staff Access Code:");
+            if (pass === "1234") { // CHANGE THIS PASSWORD
+                document.getElementById('website-view').style.display = 'none';
+                document.getElementById('dialer-interface').style.display = 'block';
+            } else {
+                alert("Access Denied");
+            }
+        }
+
+        function exitDialer() {
+            document.getElementById('dialer-interface').style.display = 'none';
+            document.getElementById('website-view').style.display = 'block';
+        }
+
+        // --- DIALER LOGIC ---
+        let leads = [];
+        let currentIndex = -1;
+        let logs = [];
+
+        function loadLeads() {
+            const raw = document.getElementById('inputData').value;
+            const lines = raw.split('\n');
+            leads = [];
+            document.getElementById('queueList').innerHTML = '';
+            
+            lines.forEach(line => {
+                if(line.includes(',')) {
+                    let [name, num] = line.split(',');
+                    if(name && num) {
+                        leads.push({name: name.trim(), number: num.trim()});
+                        let li = document.createElement('li');
+                        li.innerText = name.trim();
+                        document.getElementById('queueList').appendChild(li);
+                    }
+                }
+            });
+            document.getElementById('queueCount').innerText = leads.length;
+            if(leads.length > 0) nextLead();
+        }
+
+        function nextLead() {
+            currentIndex++;
+            if (currentIndex < leads.length) {
+                let l = leads[currentIndex];
+                document.getElementById('currentName').innerText = l.name;
+                document.getElementById('currentNumber').innerText = l.number;
+                // Format for Zoiper/Microsip (US Code +1)
+                let cleanNum = l.number.replace(/[^0-9]/g, '');
+                document.getElementById('dialBtn').href = `tel:+1${cleanNum}`;
+                document.getElementById('controlPanel').classList.remove('active');
+            } else {
+                document.getElementById('currentName').innerText = "List Complete";
+                document.getElementById('currentNumber').innerText = "---";
+                document.getElementById('controlPanel').classList.remove('active');
+            }
+        }
+
+        function startCall() {
+            document.getElementById('controlPanel').classList.add('active');
+        }
+
+        function logCall(outcome) {
+            if(currentIndex >= leads.length) return;
+            let l = leads[currentIndex];
+            let time = new Date().toLocaleTimeString();
+            
+            let row = `<tr><td>${l.name}</td><td><strong>${outcome}</strong></td><td>${time}</td></tr>`;
+            document.getElementById('logTable').querySelector('tbody').insertAdjacentHTML('afterbegin', row);
+            
+            logs.push([l.name, l.number, outcome, time]);
+            nextLead();
+        }
+
+        function exportCSV() {
+            let csv = "Name,Number,Outcome,Time\n" + logs.map(e => e.join(",")).join("\n");
+            let link = document.createElement("a");
+            link.href = 'data:text/csv;charset=utf-8,' + encodeURI(csv);
+            link.download = 'call_report.csv';
+            link.click();
+        }
+    </script>
+</body>
+</html>
